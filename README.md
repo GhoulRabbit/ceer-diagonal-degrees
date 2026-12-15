@@ -1,6 +1,6 @@
 # Degrees of diagonal functions for computably enumerable equivalence relations
 
-Zirun Nie, Qiuzhen College, Tsinghua University. Version 1.0, 16 December 2026.
+Zirun Nie, Qiuzhen College, Tsinghua University. Version 2.0, 16 December 2026.
 
 [Paper](paper.pdf) · [Source](paper.tex) · [Citation](CITATION.cff)
 
@@ -14,7 +14,9 @@ The earlier finite-range paper deals with bounded ranges and the first-order par
 
 ## Verification and references
 
-The four finite Python tests cover combinatorial steps. Infinite arguments are proved in the manuscript.
+Version 2.0 sharpens the finite pruning bound in Lemma 3.1. If color i needs width kᵢ, width 1 + ∑ᵢ(kᵢ − 1) suffices, and a tree of height one shows sharpness. The main theorems are unchanged. [Version 1.0](https://github.com/GhoulRabbit/ceer-diagonal-degrees/tree/c3bd17b272873e859537178c5090c2657a9a71df) remains available.
+
+The [Lean development](lean/) proves finite pruning in the language of bigness, the extension argument of Lemma 3.2 and the example that forces a further extension. The [check record](lean/checked.txt) covers 35 named theorems in five modules. Four finite Python tests supplement these proofs. The infinite constructions and the degree results are proved in the manuscript.
 
 - [Problem 25, pp. 8–9](https://arxiv.org/pdf/2507.03972v1#page=8)
 - [Earlier paper, version 2.1](https://github.com/GhoulRabbit/finite-range-diagonals/tree/f0800e871cc4d2c85e6174402685a1e835f72ab8)

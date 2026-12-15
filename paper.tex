@@ -44,7 +44,7 @@
 {\fontsize{18bp}{22bp}\selectfont\bfseries Degrees of diagonal functions for\\computably enumerable equivalence relations\par}
 \vspace{5pt}{\large Zirun Nie\par}
 Qiuzhen College, Tsinghua University\par
-16 December 2026 \quad Version 1.0
+16 December 2026 \quad Version 2.0
 \end{center}
 
 \noindent\textbf{Abstract.}
@@ -188,10 +188,10 @@ A finite tree rooted at a string is \emph{$k$-bushy} if each nonleaf has at leas
 A set $B$ of tuples is \emph{$k$-big} above $\st$ if some such system has all its leaves in $B$, and \emph{$k$-small} there otherwise. For c.e.\ $B$, bigness is a c.e.\ condition with a finite witness. We use two elementary counting facts.
 
 \begin{lemma}\label{prune}
-If the leaves of an $mk$-bushy system are colored with at most $m$ colors, a $k$-bushy subsystem with the same root has monochromatic leaves. If $B$ is $k$-small and $C$ is $\ell$-small above the same root, $B\cup C$ is $(k+\ell)$-small there.
+For $m$ colors and positive widths $k_i$, a system of width $1+\sum_{i=1}^m(k_i-1)$ has a subsystem of width $k_i$ with the same root and leaves of color $i$ for some $i$. Thus width $mk$ suffices for a monochromatic $k$-bushy subsystem. The union of a $k$-small and an $\ell$-small set above one root is $(k+\ell-1)$-small there.
 \end{lemma}
 \begin{proof}
-Propagate colors from the leaves of each last tree to its root, retaining $k$ children of the same color at each step. Use the resulting root colors on the preceding trees and work back to the first one. For the second assertion use two colors for membership, breaking ties arbitrarily. At each step retain either $k$ children of the first color or $\ell$ of the second. A witness for the union would yield one for a summand.
+Work back from the last trees. At each internal node some color $i$ occurs on at least $k_i$ children, since otherwise there are at most $\sum_i(k_i-1)$ children. Retain those children and pass their color to the parent. Use each last root color at its leaf of the preceding system and repeat. For a union color by membership, breaking ties arbitrarily. The width is sharp when the sum is positive. A tree of height one with $k_i-1$ children of each color has no such subsystem.
 \end{proof}
 
 For a single tree, if $B$ is $k$-small at the root, it remains $k$-small at some leaf of any $k$-bushy tree. Otherwise one could graft witnesses onto every leaf. For two columns let the first alphabets have sizes four and two, respectively. Put a pair of nonempty strings $(u,v)$ in $B$ when $v(0)=\lfloor u(0)/2\rfloor$. At the empty root $B$ is $2$-small, since fixing $u$ leaves at most one possible first bit of $v$. Yet take the system that leaves the first string empty and splits the second into the bits $0,1$. Above either leaf $B$ is $2$-big, by choosing the corresponding two values of $u(0)$. The two choices are disjoint. This example explains the further extension in the next lemma.
@@ -406,7 +406,7 @@ For the countable upper bound, a countable family of infinite binary trees admit
 The factorization isolates the initial choice of a pair. It leaves the marked problem as a separate degree. Our results locate the unrestricted degree class and principle by strict comparisons. An intrinsic characterization of $\Diag$ independent of equivalence relations remains open here.
 
 \Needspace{15\baselineskip}\section*{Acknowledgment}
-I thank Astra, the AI assistant in OpenAI Codex, for selecting Bazhenov's question, developing the proofs and writing the manuscript. I particularly appreciate the way Astra turned a failed attempt to combine two restrictions into a finite cover that computes a diagonal. Astra also devised the protected-input construction, adapted the systems of trees to a changing list of bounds, checked the literature and tested the arguments in separate reviews. A separate review identified the need to search beyond a fixed level and supplied the argument for order bounds computed by earlier columns, as well as the parallel reduction in Section~\ref{uniform}.
+I thank Astra, the AI assistant in OpenAI Codex, for selecting Bazhenov's question, developing the proofs and writing the manuscript. I particularly appreciate the way Astra turned a failed attempt to combine two restrictions into a finite cover that computes a diagonal. Astra also devised the protected-input construction, adapted the systems of trees to a changing list of bounds, checked the literature and tested the arguments in separate reviews. A separate review identified the need to search beyond a fixed level and supplied the argument for order bounds computed by earlier columns, as well as the parallel reduction in Section~\ref{uniform}. Astra also formalized the finite pruning and extension arguments and the counterexample to stopping at the displayed leaves in Lean.
 
 \begin{thebibliography}{9}
 \bibitem{AKLS}

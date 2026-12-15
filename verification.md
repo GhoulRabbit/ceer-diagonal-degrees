@@ -1,6 +1,10 @@
-# Verification for version 1.0
+# Verification for version 2.0
 
 The article contains the proofs. The accompanying finite tests check several combinatorial steps. There is no formalization of the infinite constructions in this version.
+
+## Lean checks
+
+See the [scope and instructions](lean/README.md) and the [record](lean/checked.txt). Two builds with Lean 4.19.0 in fresh directories produced identical records. For the pruning lemma the verified conclusion is existence of a smaller-width witness for a single leaf predicate. For the extension lemma, extension of previously certified strings along legal initial columns is an explicit hypothesis.
 
 ## Build and page checks
 

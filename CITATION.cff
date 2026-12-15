@@ -6,7 +6,7 @@ authors:
   - family-names: "Nie"
     given-names: "Zirun"
     affiliation: "Qiuzhen College, Tsinghua University"
-version: "1.0"
+version: "2.0"
 date-released: "2026-12-16"
 url: "https://ghoulrabbit.github.io/ceer-diagonal-degrees/"
 repository-code: "https://github.com/GhoulRabbit/ceer-diagonal-degrees"
@@ -17,6 +17,6 @@ preferred-citation:
     - family-names: "Nie"
       given-names: "Zirun"
   year: 2026
-  version: "1.0"
-  url: "https://github.com/GhoulRabbit/ceer-diagonal-degrees/tree/v1.0"
+  version: "2.0"
+  url: "https://github.com/GhoulRabbit/ceer-diagonal-degrees/tree/v2.0"
   notes: "Preprint dated 16 December 2026."

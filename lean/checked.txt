@@ -1,0 +1,42 @@
+Lean 4.19.0
+Systems 7 232f5c4f02858ae26de54d22eb6bcc5c4adef47d80791fd5cfc097d44ac6c132
+Columns 4 3fb069c46376e300f51555abc497d98d33cf4ff14e93fb9f5d57f25310725c35
+LeafExample 11 88f59f94b46d274a825f6cccc8f08f8f6f0f0d958587e6022575b710b1ab501b
+Pruning 7 8d790e9bdc8f08b6e64a8ab4cdc323c5accf3f96bed471355e645cea7a89745b
+Sharp 6 beaf433d9bf0b8192f6dcded65acbe608d44c6414af940cad5243ef0c9353f47
+'Bushy.Tree.root' depends on axioms: [propext, Quot.sound]
+'Bushy.Tree.map' depends on axioms: [propext, Quot.sound]
+'Bushy.Tree.graft' depends on axioms: [propext, Quot.sound]
+'Bushy.System.Stable.inter' does not depend on any axioms
+'Bushy.System.Stable.fin_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bushy.System.empty_stable' depends on axioms: [propext]
+'Bushy.System.Stable.extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bushy.System.section_up' depends on axioms: [propext, Quot.sound]
+'Bushy.System.push_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bushy.System.Stable.append_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bushy.System.further_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bushy.Example.tip_eq' does not depend on any axioms
+'Bushy.Example.start_lt' does not depend on any axioms
+'Bushy.Example.tip_hit' depends on axioms: [propext, Quot.sound]
+'Bushy.Example.no_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bushy.Example.two' depends on axioms: [propext, Quot.sound]
+'Bushy.Example.upward' depends on axioms: [propext, Quot.sound]
+'Bushy.Example.second_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bushy.Example.root_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bushy.Example.displayed' depends on axioms: [propext, Quot.sound]
+'Bushy.Example.all_leaves_big' depends on axioms: [propext, Quot.sound]
+'Bushy.Example.strict_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bushy.Tree.prune' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bushy.System.empty_split' depends on axioms: [propext]
+'Bushy.System.Split.append_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bushy.System.Split.union_small' does not depend on any axioms
+'Bushy.System.empty_prunable' depends on axioms: [propext]
+'Bushy.System.Prunable.append_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bushy.System.Prunable.colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bushy.System.Prunable.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bushy.System.Prunable.optimal_colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bushy.Example.tip_mem' depends on axioms: [propext, Quot.sound]
+'Bushy.Example.fan_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bushy.Example.fan_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bushy.Example.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 35 theorems.
