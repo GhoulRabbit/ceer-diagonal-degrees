@@ -1,0 +1,40 @@
+# Verification for version 1.0
+
+The article contains the proofs. The accompanying finite tests check several combinatorial steps. There is no formalization of the infinite constructions in this version.
+
+## Build and page checks
+
+Run XeLaTeX twice on `paper.tex` with Times New Roman and TeX Gyre Termes Math available. The release PDF was built with TeX Live 2024. The final log had no missing characters, overfull boxes, unresolved references or font substitutions. The PDF has 18 A4 pages. Its embedded fonts include the regular, bold and italic faces of Times New Roman and TeX Gyre Termes Math. The main text measures 12 points with a 19-point baseline and an extra 6 points between ordinary paragraphs.
+
+## Finite tests
+
+Run `python checks.py` with Python 3.10 or later and assertions enabled. The script uses the standard library. The recorded output was
+
+```
+protects 10431
+pruning 65536
+marked 761
+reset 13320
+```
+
+- The protection test uses partitions of four through seven labels. It checks each allowed nonempty subset of an output part for a distinguished probe, preserving all higher protected classes.
+- The pruning test covers all two-colorings of a four-by-four array. It also checks the two-column example before Lemma 3.2, where both leaves fail to preserve smallness at their exact lengths.
+- The marked test explores histories of strict mergers of pairs of five labels while at least two classes remain. At each step it checks the section and projection of the marked copy, including all obsolete copies.
+- The reset test checks individual permitted outputs after collapsing a prefix followed by a final copy of a nontrivial partition of five labels. The last reset ranges from zero through eight.
+
+## Proof review
+
+Separate AI review passes examined the effective compactness argument, the finite-injury construction, the further extension in Lemma 3.2, the support condition for bounds computed by earlier columns, and the two reductions with moving copies. The review led to an explicit explanation of how finite oracle observations can be extended to legal tuples. These reviews were part of manuscript preparation.
+
+## Scope
+
+The degree and model separations concern unrestricted diagonals. The distinction between computing some diagonal for each fixed instance and a uniform transformation on names is essential. The earlier paper on finite ranges supplies the strict finite-power hierarchy for the unmarked problem. The present article uses that result to deduce the marked hierarchy. No claim is made that the strict bounds uniquely determine the degree class.
+
+## SHA-256 of the distributed files
+
+```
+067a3a9e14290aa5cc8a05bbf6ef06d9f09b0a0ee6cb049785c2badb927bf012  paper.pdf
+4838964d7a6974951ae9a36268a7d6ba8c883b5cf192d3543bf4441fc128fbcb  paper.tex
+afa4a531e67030ac7d351babd3a73c327eba70244d4ce9bc6b3b1dcd14fca0cd  checks.py
+```
+

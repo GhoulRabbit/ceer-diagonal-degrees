@@ -1,0 +1,454 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage{microtype,needspace}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Diag}{\symsf{Diag}}
+\newcommand{\DNR}{\symsf{DNR}}
+\newcommand{\PA}{\symsf{PA}}
+\newcommand{\RCA}{\symsf{RCA}_0}
+\newcommand{\CD}{\symsf{CD}}
+\newcommand{\WKL}{\symsf{WKL}}
+\newcommand{\WWKL}{\symsf{WWKL}}
+\newcommand{\bd}{\symsf{DNR}_{\mathrm{cb}}}
+\newcommand{\cw}{\symsf C_{\N}}
+\newcommand{\lw}{\leq_{\mathrm W}}
+\newcommand{\ew}{\equiv_{\mathrm W}}
+\newcommand{\nw}{\nleq_{\mathrm W}}
+\newcommand{\PS}{\symsf P}
+\newcommand{\MS}{\symsf M}
+\newcommand{\cc}{\mathcal K}
+\newcommand{\st}{\symbfit{\sigma}}
+\newcommand{\ta}{\symbfit{\tau}}
+\newcommand{\la}{\symbfit{\lambda}}
+\newcommand{\hf}{\symbfit h}
+\newcommand{\F}{\symbfit F}
+\newcommand{\J}{\mathcal I}
+\hypersetup{pdftitle={Degrees of diagonal functions for computably enumerable equivalence relations},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{18bp}{22bp}\selectfont\bfseries Degrees of diagonal functions for\\computably enumerable equivalence relations\par}
+\vspace{5pt}{\large Zirun Nie\par}
+Qiuzhen College, Tsinghua University\par
+16 December 2026 \quad Version 1.0
+\end{center}
+
+\noindent\textbf{Abstract.}
+A diagonal function for an equivalence relation sends every number outside its own class. We construct a single Turing degree that computes a diagonal for every nontrivial computably enumerable equivalence relation yet computes no computably bounded diagonally nonrecursive function. We also construct a single equivalence relation for which almost no oracle computes a diagonal. A second obstruction for that same relation gives an $\omega$-model satisfying relative diagonal nonrecursiveness for every order bound in the model yet containing no diagonal of the relation. Thus the diagonal principle lies strictly between diagonal nonrecursiveness and weak König's lemma and is incomparable with weak weak König's lemma. The first construction combines finite lists of coarser equivalence relations by a Baire category argument. The second uses a single protected input to turn finite sets of convergent computations into permanent fixed points.
+
+\section{The cost of leaving an equivalence class}
+
+Let $E$ be a computably enumerable equivalence relation, or \emph{ceer}, on $\N=\{0,1,\ldots\}$. We call $E$ nontrivial if it has at least two classes. A \emph{diagonal} of $E$ is a total function $f$ such that
+\[
+                         f(x)\notin[x]_E \qquad(x\in\N).
+\]
+Two inequivalent numbers $a,b$ suffice as possible answers at every input. Choosing between them is a separation problem for the disjoint c.e.\ sets $[a]_E$ and $[b]_E$. How much easier is it to choose from all of $\N$?
+
+Write $\Diag$ for the class of Turing degrees computing a diagonal for every nontrivial ceer. The program may depend on the ceer. A function $g$ is \emph{diagonally nonrecursive} relative to $X$ if $g$ is total and $g(e)\ne\varphi_e^X(e)$ whenever the latter converges, for a fixed standard enumeration of oracle programs. A bound $h$ means $g(e)<h(e)$ at every $e$. We use $\DNR$, $\DNR_h$ and $\bd$ for the degree classes computing, respectively, an unrelativized such function, one bounded by $h$, and one bounded by some total computable function. We use the binary characterization $\PA=\DNR_2$ of the PA degrees. An \emph{order} here is a nondecreasing unbounded function with values at least two.
+
+Bazhenov's Problem~25 at the Tianyuan Workshop \cite[pp.~8--9]{T} asks for the degree class, the reverse mathematics and the Weihrauch degree of diagonalization. The problem records the bounds $\PA\subseteq\Diag\subseteq\DNR$ of Badaev, Bazhenov, Kalmurzayev and Mustafa \cite{BBKM} and attributes to Ng the existence of a Martin-Löf random real outside $\Diag$. The finite-range version has exactly the PA degrees \cite[section on fixed bounds]{N}. We treat unrestricted answers.
+
+\begin{theorem}\label{main}
+The following statements hold.
+\begin{enumerate}
+\item There is a degree in $\Diag$ outside $\bd$.
+\item There is a ceer $E_*$ with $0\mathrel{\not E_*}1$ such that almost no oracle computes a diagonal of $E_*$. For every $p\colon\N\to\N$ there is a function $g$ avoiding $p$ at every argument, eventually strictly below every computable order, and computing no diagonal of this same $E_*$.
+\end{enumerate}
+Consequently $\PA\subsetneq\Diag\subsetneq\DNR$. For every computable order $h$, the classes $\Diag$ and $\DNR_h$ are incomparable under inclusion, and their intersection properly contains $\PA$.
+\end{theorem}
+
+Let $\CD$ be the assertion that every nontrivial $\Sigma^0_1$ equivalence relation on $\N$, with set parameters allowed, has a diagonal. In the language of reverse mathematics $\DNR$ and $\DNR_h$ denote principles requiring the respective functions relative to every set. We write $\WKL$ and $\WWKL$ for the path principles for infinite binary trees and for binary trees of positive measure.
+
+\begin{theorem}\label{rm}
+Over $\RCA$ the implications
+\[
+                        \WKL\ \Longrightarrow\ \CD\ \Longrightarrow\ \DNR
+\]
+are strict, and $\CD$ and $\WWKL$ are incomparable. More precisely, there are $\omega$-models of $\RCA$ with the following properties.
+\begin{enumerate}
+\item One satisfies $\CD$ and contains no computably bounded DNR function, even relative to the empty set.
+\item One satisfies $\WWKL$ and contains no diagonal of $E_*$.
+\item One contains no diagonal of $E_*$ and satisfies $\DNR_h$ for every order $h$ in the model.
+\end{enumerate}
+In the last assertion the order $h$ and the oracle $X$ range independently over the whole model.
+\end{theorem}
+
+For the elementary upper implication, choose $a,b$ as above and use the tree of finite choices between them that have passed all tests for diagonality by their length. At each coordinate at most one choice is excluded, so the tree has nodes of every length. For the lower implication, draw an arrow
+\[
+                         2e+1\longrightarrow\varphi_e^X(e)
+\]
+whenever the right side converges. Take undirected connectivity. The even numbers are pairwise inequivalent. Indeed, a shortest path between distinct even numbers with $r$ edges would require $r$ different tails among its $r-1$ internal vertices. This finite argument and the bounded tests for the tree are available in $\RCA$. A diagonal $f$ gives $g(e)=f(2e+1)$. These observations also give the two original degree inclusions, using binary DNR to avoid the one possible exclusion at each coordinate by compiling its search into a program.
+
+We prove the upper separation by preserving the absence of bounded DNR functions. The lower separations require a different construction. In Section~\ref{priority} a single ceer defeats two kinds of algorithms, those that succeed with positive probability and those that work along sufficiently branching systems of finite strings. The latter systems build the third model in Theorem~\ref{rm}. Section~\ref{uniform} separates the uniform cost of finding an inequivalent pair from the cost of using one.
+
+\section{Combining restrictions on a diagonal}\label{upper}
+
+Suppose a computation is trying to obtain a binary DNR function from a diagonal. At one input, a restriction on the diagonal might rule out the answer $0$, and a second restriction might rule out $1$. We want to impose both at once. Even when each restriction leaves a choice at every coordinate, their conjunction can fail. For example, partition $\N$ once by parity and once by taking the odd numbers together with $0$ as one class and the positive even numbers as the other. The two classes of $0$ cover $\N$.
+
+The restrictions we use are lists of coarsenings of the given ceer. Their individual classes need not be computably enumerable. We keep whole effectively closed families of lists, with freedom to take a different member of each family. A failure to combine the families will yield a computable diagonal.
+
+Fix an oracle $Z$. Call a nontrivial $Z$-c.e.\ equivalence relation \emph{hard over $Z$} if it has no $Z$-computable diagonal. Suppose $E_c$ is hard over $Z$ for each member $c$ of a finite set of columns. In column $c$ take a nonempty finite list of equivalence relations $F_{ci}\supseteq E_c$. An array $\F$ of these lists forbids the values
+\[
+                    S_{\F}(c,x)=\bigcup_i [x]_{F_{ci}}.
+\]
+We call it \emph{usable} if every such row is a proper subset of $\N$. Code the relations by their characteristic functions in a finite product of Cantor spaces, fixing the list lengths within a family. This coding makes the equivalence axioms and the requirement of containing $E_c$ effectively closed relative to $Z$.
+
+\begin{lemma}\label{palette}
+For each usable array there is a number $b$ such that every row misses some number less than $b$.
+\end{lemma}
+\begin{proof}
+Otherwise, in some fixed column $c$ there are rows $x_n$ covering $[0,n)$ for arbitrarily large $n$. Pass successively to infinite subsequences for the finitely many entries $i$. For each $i$, the classes $[x_n]_{F_{ci}}$ are now either constant or pairwise disjoint. The latter classes eventually miss any fixed number. Hence the constant classes already cover $\N$, contrary to usability at any row of the subsequence.
+\end{proof}
+
+For fixed $b$ the condition in Lemma~\ref{palette} is effectively closed, since its failure at any one row is witnessed by finitely many bits. This lets us recover a compact family after combining restrictions.
+
+\begin{lemma}\label{combine}
+Suppose $\cc_1,\ldots,\cc_t$ are nonempty $Z$-effectively closed families of usable arrays on the same columns, where $t\ge1$. There is a nonempty $Z$-effectively closed family of usable concatenations, formed by taking one array from each $\cc_j$ and joining their lists within each column.
+\end{lemma}
+\begin{proof}
+Suppose every concatenation fails. The compact product $\prod_j\cc_j$ is covered by the countably many closed sets
+\[
+        C_{c,x}=\left\{(\F_1,\ldots,\F_t):
+                     \bigcup_{j=1}^t S_{\F_j}(c,x)=\N\right\}.
+\]
+By the Baire category theorem, some $C_{c,x}$ contains a nonempty relatively open rectangle. Shrink each factor to a nonempty intersection $V_j$ of $\cc_j$ with a basic clopen cylinder. Put
+\[
+                    U_j=\bigcap_{\F\in V_j}S_{\F}(c,x).
+\]
+Each $U_j$ is $Z$-c.e. Indeed, for fixed $y$, membership asks whether the clopen test $y\in S_{\F}(c,x)$ covers $V_j$. Together with the enumerated open complement of $V_j$, this test must cover the ambient Cantor space. A finite subcover witnesses that event effectively in $Z$.
+
+Each $U_j$ is a union of $E_c$-classes and is proper, by usability of any member of $V_j$. The sets $U_j$ cover $\N$. If they all missed $y$, we could choose independently in each factor an array allowing $y$ at $(c,x)$, contrary to the rectangle inclusion.
+
+Fix one constant $a_j\notin U_j$ for each $j$. On input $y$, wait for $y$ to enter any $U_j$ and output $a_j$. Saturation gives $a_j\notin[y]_{E_c}$. This is a $Z$-computable diagonal, a contradiction.
+
+We have found a usable concatenation. Choose $b$ for it by Lemma~\ref{palette} and impose that same finite bound on the product. The resulting family has the required properties.
+\end{proof}
+
+\begin{proposition}\label{preserve}
+Let $Z$ be any oracle. There is $Y\ge_T Z$ computing a diagonal for every nontrivial $Z$-c.e.\ equivalence relation, with the following preservation property. For any positive total $Z$-computable bound $h$, if $Y$ computes an $h$-bounded DNR function, then so does $Z$. The DNR test here is relative to the empty set.
+\end{proposition}
+\begin{proof}
+We construct $Y=Z\oplus f$ with $f\colon\N^2\to\N$. At a finite stage we have a finite partial function $\sigma$ and a nonempty $Z$-effectively closed family $\cc$ of usable arrays. Every array in $\cc$ allows $\sigma$, meaning $\sigma(c,x)\notin S_{\F}(c,x)$ wherever the value is defined in an active column. Other columns are unrestricted. We begin with the empty function and the unique empty array.
+
+We can activate any hard instance in a fresh column untouched by $\sigma$. Fix an inequivalent pair for the instance and take as new factor all single coarsenings separating that pair. This is a nonempty $Z$-effectively closed family, since it contains the original relation. We can also decide any new value of $f$ by choosing an allowed value for one array and restricting the family to those allowing it. These finite restrictions are clopen.
+
+Fix a functional $\Phi$ and a positive total $Z$-computable bound $h$ for which $Z$ computes no $h$-bounded DNR function. For each $e$ and $b<h(e)$ run the following test relative to $Z$.
+\[
+ \forall\F\in\cc\ \exists\tau\supseteq\sigma\quad
+ \bigl(\tau\text{ is finite and allowed by }\F
+          \ \land\ \Phi^{Z\oplus\tau}(e)\downarrow=b\bigr).
+\]
+A convergent finite computation uses only assigned values of $\tau$. The test is semidecidable uniformly in $e,b$, by the open-cover argument of Lemma~\ref{combine} applied to the enumerated clopen sets of arrays allowing these computations.
+
+If some $b$ passes at each $e$, choose the first passing value found by dovetailing. This gives a $Z$-computable function bounded by $h$. By the choice of $h$ it agrees with $\varphi_e(e)$ at some $e$. Realize the corresponding computation by extending $\sigma$ to one such $\tau$ and restricting the family to allow $\tau$. This forces agreement at $e$.
+
+Otherwise fix $e$ where no $b<h(e)$ passes. For each such $b$ the arrays allowing no witnessing extension form a nonempty $Z$-effectively closed subfamily $\cc_b$ of $\cc$. Apply Lemma~\ref{combine} to these finitely many families. Every resulting array still allows $\sigma$. Any finite extension it allows is allowed by its component from $\cc_b$, for \emph{each} $b<h(e)$. Thus no such extension gives any value less than $h(e)$ at $e$.
+
+Interleave these steps for all pairs $(\Phi,h)$, all coordinates, and all hard instances, assigning a fresh column to each instance. This countable construction requires no effective list of total bounds or of hard instances. Every later stem respects an array projecting to a member of each earlier family, by restriction to the earlier columns and lists. Hence a forbidden computation in the limit would already occur in a later finite stem, which is impossible. The union $f$ is total and its active columns give the desired diagonals. Instances that are easy over $Z$ already have solutions computable from $Y$.
+\end{proof}
+
+The same proof preserves the absence of a member of each of countably many products $\prod_e A_e$, where $A_e\subseteq[0,h(e))$ for a positive $Z$-computable $h$ that may vary with the product. No effectiveness of the sets $A_e$ is needed. If all tests have passing values, the resulting $Z$-computable sequence must miss $A_e$ at some $e$ whenever $Z$ computes no member of the product. Force that value. The other case is unchanged.
+
+Taking $Z$ computable proves Theorem~\ref{main}(1). To obtain the first model of Theorem~\ref{rm}, start with a computable $Z_0$ and use the proposition to obtain $Z_{i+1}$ from $Z_i$. The sets below some $Z_i$ form a Turing ideal, hence an $\omega$-model of $\RCA$. Each instance enumerable in this ideal is enumerable in some $Z_i$ and has a solution below $Z_{i+1}$.
+
+For comparison, split a binary real into successive blocks of $e+2$ bits, read as numbers less than $2^{e+2}$. The set of reals for which every block avoids $\varphi_e(e)$ is effectively closed and has measure at least
+\[
+                      1-\sum_{e\ge0}2^{-e-2}=\tfrac12 .
+\]
+A computable tree for this class checks at length $s$ all completed blocks against computations seen by stage $s$. Thus the first model fails $\WWKL$.
+
+\section{Extending several strings at once}\label{systems}
+
+We next build a model containing many bounded DNR functions while omitting all diagonals of a fixed ceer. A new function must avoid values computed from the earlier functions. Its possible finite extensions may therefore depend on the extensions already chosen in earlier columns. We use the systems of trees introduced for DNR by Ambos-Spies, Kjos-Hanssen, Lempp and Slaman \cite[Section~3]{AKLS}. Patey \cite[Theorem~4.1]{P} used bushy trees to separate order-bounded DNR from Ramsey-type graph coloring. We allow the bound for a new column to be computed from the earlier columns. This is what lets us quantify over all orders in the model.
+
+Fix a finite list $H_0,\ldots,H_{d-1}$ of partial oracle programs. Program $H_j$ uses the preceding $j$ columns. Normalize its value at $n$ by waiting for all outputs through $n$ and taking their maximum together with $2$. We use $H_j$ for the normalized program. This changes no genuine order.
+
+Tuples of strings are ordered by componentwise extension, denoted by $\succeq$, and their lengths may differ. Call $\st$ \emph{legal} if
+\[
+                \sigma_j(i)<H_j^{\st_{<j}}(i)\qquad(j<d,\ i<|\sigma_j|),
+\]
+with all these computations witnessed on the indicated finite oracles. Legality is c.e. For fixed earlier strings the legal final strings form a tree, possibly of finite height. A legal extension of the earlier strings preserves every certified bound. All extensions and upward closures below are taken within the legal domain.
+
+A finite tree rooted at a string is \emph{$k$-bushy} if each nonleaf has at least $k$ immediate successors. The root alone is allowed. A \emph{$k$-bushy system} above $\st$ first chooses a $k$-bushy tree rooted at $\sigma_0$, then at each of its leaves a tree rooted at $\sigma_1$, and so on. Each later tree may depend on all preceding leaf choices. A leaf of the system is a tuple of successive leaves. We require all leaf tuples to be legal. For $d=0$ use the singleton empty tuple.
+
+A set $B$ of tuples is \emph{$k$-big} above $\st$ if some such system has all its leaves in $B$, and \emph{$k$-small} there otherwise. For c.e.\ $B$, bigness is a c.e.\ condition with a finite witness. We use two elementary counting facts.
+
+\begin{lemma}\label{prune}
+If the leaves of an $mk$-bushy system are colored with at most $m$ colors, a $k$-bushy subsystem with the same root has monochromatic leaves. If $B$ is $k$-small and $C$ is $\ell$-small above the same root, $B\cup C$ is $(k+\ell)$-small there.
+\end{lemma}
+\begin{proof}
+Propagate colors from the leaves of each last tree to its root, retaining $k$ children of the same color at each step. Use the resulting root colors on the preceding trees and work back to the first one. For the second assertion use two colors for membership, breaking ties arbitrarily. At each step retain either $k$ children of the first color or $\ell$ of the second. A witness for the union would yield one for a summand.
+\end{proof}
+
+For a single tree, if $B$ is $k$-small at the root, it remains $k$-small at some leaf of any $k$-bushy tree. Otherwise one could graft witnesses onto every leaf. For two columns let the first alphabets have sizes four and two, respectively. Put a pair of nonempty strings $(u,v)$ in $B$ when $v(0)=\lfloor u(0)/2\rfloor$. At the empty root $B$ is $2$-small, since fixing $u$ leaves at most one possible first bit of $v$. Yet take the system that leaves the first string empty and splits the second into the bits $0,1$. Above either leaf $B$ is $2$-big, by choosing the corresponding two values of $u(0)$. The two choices are disjoint. This example explains the further extension in the next lemma.
+
+\begin{lemma}\label{ext}
+Suppose $B$ is upward closed and $k$-small above $\st$. In any $k$-bushy system above $\st$, there is a leaf with a possibly longer extension $\ta$ above which $B$ remains $k$-small.
+\end{lemma}
+\begin{proof}
+The assertion is immediate at $d=0$. Induct on $d$, using grafting for $d=1$. In dimension $d-1$ say that an upward closed set is \emph{dense above $u$} if it is $k$-big above every extension of $u$. Such sets are closed under finite intersection. Indeed, if an intersection of two were small above some extension, take a witnessing system for the first set there. By the inductive hypothesis some leaf has a further extension where the intersection is still small. All extensions of this new tuple are in the first set, so the second would be small there.
+
+Write the system as an initial system in $d-1$ columns, with one last tree $T_u$ at each initial leaf $u$. For a tuple $w$ of the first $d-1$ strings, put $B_w=\{v:(w,v)\in B\}$. Suppose $B$ is big above every extension of every full leaf. For each leaf $v$ of $T_u$ the set
+\[
+                 \{w\succeq u:B_w\text{ is $k$-big above }v\}
+\]
+is dense above $u$. To see this, project a witness for $B$ above $(w',v)$ to its first $d-1$ columns for any $w'\succeq u$. Each projected leaf has the required last tree.
+
+Intersect over the finitely many $v$. At every member $w$ of this intersection, grafting in the last column shows that $B_w$ is big above $\sigma_{d-1}$. Thus
+\[
+                    U=\{w:B_w\text{ is $k$-big above }\sigma_{d-1}\}
+\]
+is dense above every initial leaf. Here a witness at $w$ requires $(w,\sigma_{d-1})$ to be legal. The set is upward closed because all certified last trees persist. By the inductive hypothesis applied to the initial system, $U$ is big above its root. Appending the witnessing last trees makes $B$ big above $\st$, a contradiction.
+\end{proof}
+
+The finite-intersection argument in the proof now applies in every dimension. We will also use that in dimension one we may take the leaf itself, as the grafting argument shows.
+
+\section{A single equivalence relation for both separations}\label{priority}
+
+The construction of $E_*$ will meet requirements of two kinds. Let $\mu$ denote fair-coin measure on $2^{\N}$. The first kind bounds the measure of the success set for an oracle machine. The second kind gives a way to defeat a machine while preserving a small set of forbidden tuples.
+
+For $t\ge1$ write $U_t$ for the set of legal tuples with every column of length at least $t+1$ and every last certified bound at least $t$. These sets are c.e.\ and upward closed by normalization. The condition $B\cup U_t$ being big allows a branch to end early if it already witnesses membership in $B$.
+
+\begin{proposition}\label{universal}
+There is a ceer $E_*$ with $0\mathrel{\not E_*}1$ having the following properties.
+\begin{enumerate}
+\item For each functional $\Psi$, the set of $X\in 2^{\N}$ for which $\Psi^X$ is a diagonal of $E_*$ has measure zero.
+\item Fix a finite list of programs as in Section~\ref{systems}, $k\ge2$, a legal stem $\st$, and an upward closed c.e.\ set $B$ such that, above $\st$,
+\[
+        B\text{ is $k$-small},\qquad B\cup U_t\text{ is $k$-big for all }t\ge1 .
+\]
+For any functional $\Phi$ on these columns there exist $k'\ge k$, $\ta\succeq\st$ in $U_{k'}$ and an upward closed c.e.\ set $B'\supseteq B$ that is $k'$-small above $\ta$. Every infinite legal extension of $\ta$ avoiding $B'$ makes $\Phi$ fail to be a diagonal of $E_*$.
+\item In one column with a computable order $h$ and $h(|\sigma|)\ge k$, the same extension exists for an arbitrary upward closed set $B$ that is $k$-small above $\sigma$. In this case $B'$ need not be c.e.
+\end{enumerate}
+An infinite tuple is legal if all the bound inequalities hold with the full oracles. It avoids $B'$ if no legal tuple of its finite prefixes belongs to $B'$. Every finite observation of an infinite legal tuple extends within that tuple to a legal finite observation. Starting with the last column and working backwards, include all earlier oracle answers needed to certify the entries already requested.
+\end{proposition}
+
+\begin{proof}
+We enumerate finitely many identifications at each stage. At that stage the equivalence relation generated so far has finite support away from the diagonal. The two permanent protected numbers are $0,1$. Order all requirements in a computable list starting at priority $e=0$, with smaller indices taking precedence. An active requirement holds at most one additional protected number $x$, its test input. Fresh test inputs are chosen as unused singletons, distinct from the other protected numbers.
+
+Consider a requirement at priority $e$. Partition possible outputs according to the current class of each higher protected number, including $0,1$, and place all outputs in the remaining classes into one further part. There are at most
+\[
+                                      m=e+3
+\]
+parts. We may identify $x$ with \emph{all} the outputs in any finite subset of one part. In a protected part we join $x$ to only one higher class. In the remaining part we join no higher class. We therefore keep all higher protected numbers pairwise inequivalent. We release $x$ and cancel the test inputs at lower priorities whenever we perform such an action, even if the identifications were already present. Records of completed actions are permanent. We describe the tests and then verify that each priority acts only finitely often.
+
+\smallskip
+\noindent\textit{Measure requirements.}
+For each $\Psi$ and $\delta=2^{-q}$, $q\in\N$, require success on a set of measure less than $\delta$. Maintain a finite union $H$ of clopen sets already certified to fail for this requirement, initially empty. With the current test input $x$, wait for a finite disjoint collection of cylinders outside $H$, of total measure greater than $\delta/2$, on each of which $\Psi^X(x)$ has a known value. This is a finite search at each stage, using the computations seen so far and subdividing cylinders as necessary.
+
+Partition this collection by the current parts of its output values. Some part has measure greater than $\delta/(2m)$. Identify $x$ with all the outputs in that part and add the corresponding cylinders to $H$. This certifies a permanent fixed point on them. On its next visit the requirement can take a new test input.
+
+Every action increases $\mu(H)$ by more than $\delta/(2m)$, so there are finitely many such actions, even across cancellations. Once all higher actions and its own actions have ceased, the requirement has a stable test input. If the success set had measure at least $\delta$, the computations on this input outside $H$ would eventually give the finite collection sought above. This proves the first property once finite injury is verified.
+
+\smallskip
+\noindent\textit{Requirements for systems of trees.}
+List all choices of indices for the programs, stem, $k$, $B$ and $\Phi$ in the second assertion. Take the upward closure within legal tuples of the legal members of the enumerated set. All searches below are dovetailed. Put $t=(m+1)k$.
+
+Wait for one $k$-bushy system above $\st$ with leaves in $B\cup U_t$. Stop permanently if $B$ is ever seen to be $k$-big above $\st$. Enumerate without repetition the legal extensions of the leaves in $U_t$, taking candidates in order of discovery. A leaf certified in $B$ may also enter $U_t$ later, so keep testing all leaves. Skip or abandon a candidate $\symbfit\rho$ when $B$ is seen to be $k$-big above it. Until then stay with that candidate. We search beyond the leaves because Lemma~\ref{ext} allows a further extension.
+
+For the current candidate take one test input $x$. Wait for an $mk$-bushy system above $\symbfit\rho$ on every leaf $\la$ of which $\Phi^{\la}(x)$ converges. Color its leaves using the parts of these outputs. By Lemma~\ref{prune}, some $k$-bushy subsystem has all its outputs in one part. Identify $x$ with all those outputs. Record the subsystem, $x$ and the candidate permanently. This completes the action for this candidate. We continue to monitor bigness of $B$ there, moving to the next candidate only if a witness appears. A cancellation by a higher priority replaces an uncommitted test input, leaving the candidate search and any completed action intact.
+
+This causes finitely many actions even for partial programs. If the initial system never appears there is no action. If $B$ is big at $\st$, this is eventually recognized. Otherwise Lemma~\ref{ext} gives an extension of a leaf where $B$ stays small. That leaf cannot be in $B$, so it is in $U_t$. Its extension eventually enters the candidate list, with only finitely many predecessors. Each candidate permits at most one action.
+
+\smallskip
+\noindent\textit{One column without enumerability.}
+Use additional priorities for each program for $h$, stem $\sigma$, $k$ and $\Phi$, omitting the index for $B$. Again put $t=(m+1)k$. Wait for a verified initial segment of the nondecreasing bound through some $n\ge\max(|\sigma|,t+1)$ with $h(n-1)\ge t$, and require a legal stem. Make a finite list of \emph{all} its legal extensions of length $n$. Use one test input $x$ for all unfinished entries. Whenever some unfinished entry admits an $mk$-bushy tree of convergence on $x$, carry out the same coloring and identification for one such entry. Mark it finished and choose a new input for the remaining entries. Each action removes one entry, so partial programs cause no difficulty.
+
+\smallskip
+\noindent\textit{Scheduling and verification.}
+At stage $s$ visit the first $s+1$ requirements in priority order, advancing the searches with finite simulations and initializing any needed inputs. Perform the first available action and end the stage, or end after the visits if no action is ready. Releasing or changing an uncommitted input alone adds no equivalences. At each action reset lower uncommitted inputs as described above. The finite-action bounds ensure that each priority eventually has uninterrupted visits. Enumerate the equivalence closure of all identifications, including the diagonal. The protected numbers $0,1$ remain inequivalent.
+
+For valid data in the second assertion there is a final candidate $\symbfit\rho$, and $B$ is $k$-small above it. If an action was completed for it, apply Lemma~\ref{ext} to the recorded monochromatic subsystem. Some leaf has an extension $\ta$ preserving $k$-smallness of $B$. Every infinite extension there computes the recorded fixed point at $x$. Take $k'=k$ and $B'=B$.
+
+Otherwise the final test input $x$ is stable, and
+\[
+                     C=\{\la:\Phi^{\la}(x)\downarrow\}
+\]
+is $mk$-small above $\symbfit\rho$. A witness to bigness would eventually have caused an action. Take $\ta=\symbfit\rho$, $B'=B\cup C$ and $k'=(m+1)k$. Lemma~\ref{prune} and the threshold give the asserted bounds, and any extension avoiding $B'$ forces divergence at $x$.
+
+For the third assertion, all strings from the stem to level $n$ form a $k$-bushy tree by monotonicity. By grafting, some entry of the finite list has $B$ still $k$-small above it. If finished, its recorded subtree permits the same fixed-point argument. If unfinished, the final common input gives the same small convergence set and hence divergence. The enumeration of $E_*$ used no information about $B$ in this case.
+\end{proof}
+
+\section{Two models omitting diagonals of the same relation}\label{models}
+
+\subsection{Positive measure}
+
+The union in Proposition~\ref{universal}(1) over the countably many functionals is null. This proves the measure assertion in Theorem~\ref{main}.
+
+Take countably many independent fair-coin reals $X_i$. With probability one, no finite initial join computes a diagonal of $E_*$, since each nonempty such join has fair-coin distribution under interleaving. Also, almost surely, every positive-measure binary tree computed from a finite initial join has a path among the later columns. Indeed, condition on the initial columns and fix an index. If it gives a tree with path measure $p>0$, the probability that the next $r$ columns all miss the tree is $(1-p)^r$. Let $r$ tend to infinity and take the countable intersection over indices and initial segments. Choose a sequence satisfying both conclusions. The ideal of sets below finite initial joins gives the second model of Theorem~\ref{rm}.
+
+\subsection{Keeping later bounds unbounded}\label{support}
+
+For a computable order fixed in advance, we can reach arbitrarily high bounds by merely extending the strings. A program on the earlier columns may fail to produce any larger value along a refinement. We arrange when we add each column that the bound can still be made arbitrarily large after every permitted refinement.
+
+In a fixed list of $d$ columns a condition is a legal stem $\st$ of nonempty strings, a number $k\ge2$ and an upward closed c.e.\ set $B$ that is $k$-small above $\st$. Every last certified bound must be at least $k$. A stronger condition extends the strings, enlarges $B$ and does not decrease $k$. In zero columns begin with the empty stem, $B=\varnothing$ and $k=2$.
+
+When adding a column we retain the condition on the preceding columns as its \emph{base}. In all later dimensions the corresponding initial strings must extend the base strings, the threshold must be at least the base threshold, and the forbidden set must contain the lift of the base forbidden set, obtained by ignoring the subsequent columns. This convention applies to every previously recorded base.
+
+For a prospective normalized order program $H$ on the current columns, let $V_t(H)$ be the upward closed c.e.\ set of tuples witnessing $H(n)\ge t$ for some $n\ge t$. Say that a condition \emph{supports} $H$ if, for every stronger condition $(\ta,C,\ell)$ in these columns, including itself, and every $t\ge1$,
+\[
+                     C\cup V_t(H)\text{ is $\ell$-big above }\ta .
+\]
+There are two possibilities. If support fails, choose a witnessing stronger condition and replace $C$ by $C\cup V_t(H)$ there. This forces failure of the proposed order program, since every total unbounded nondecreasing function witnesses every such event. If support holds, we may record this condition as the base for $H$.
+
+\begin{lemma}\label{grow}
+Suppose each bound program has a supporting base on the preceding columns. For every condition $(\st,B,k)$ in this list and every $t\ge1$, $B\cup U_t$ is $k$-big above $\st$.
+\end{lemma}
+\begin{proof}
+Induct on the number of columns, the assertion being immediate for zero columns. At the step from $d$ to $d+1$ write the stem as $(u,\eta)$ and the last program as $H_d$. In the earlier columns form the set
+\[
+         C=\{w\succeq u:B_w\text{ is $k$-big above }\eta\}.
+\]
+Add the lifts of the forbidden sets of all recorded bases, including the base of $H_d$. On extensions of $u$ these additions are redundant, since $(w,\eta)$ is then legal and membership in a lifted prohibition already gives a one-leaf witness. The set $C$ is upward closed and c.e. It is $k$-small above $u$, since a witnessing system could be completed with last trees to witness bigness of $B$. Thus $(u,C,k)$ is a condition extending the base of $H_d$.
+
+Choose $s\ge\max(t,|\eta|)$. Both $C\cup U_t$ in the earlier columns and $C\cup V_s(H_d)$ are dense above $u$ in the sense of Lemma~\ref{ext}. At extensions where $C$ is big this is immediate. At any other extension the induction hypothesis and support apply to the condition with that stem and the same $C,k$. Choose a $k$-bushy system in their intersection by the finite-intersection property.
+
+At a leaf $w\in C$ append a witnessing tree for $B_w$. At any other leaf the earlier columns are in $U_t$ and there is an $n\ge s$ with $H_d^w(n)\ge s$. Normalization certifies every bound through $n$, and all positions from $|\eta|$ onward through $n$ have bound at least $k$ by the last certified bound of $\eta$. Append a $k$-bushy tree to length $n+1$. Every resulting leaf belongs to $U_t$ in the full list. This proves the induction step.
+\end{proof}
+
+Apply Lemma~\ref{ext} to this system. A leaf with a further extension preserving smallness must belong to $U_t$, since a leaf in $B$ forbids all extensions. Thus strings can be made arbitrarily long, and Proposition~\ref{universal}(2) applies to every condition. Its refinements preserve the recorded bases.
+
+\subsection{Adding the required functions}
+
+Fix a partial oracle functional $\Theta$ and a prospective bound program $H$ on the old columns. If support fails we take the refinement just described. Otherwise we add a column avoiding $\Theta$ where defined, apart from an initial finite segment.
+
+To do this put $t=k+2$. The sets $B\cup U_t$ and $B\cup V_t(H)$ are dense above $\st$, by Lemma~\ref{grow} and support at extensions where $B$ remains small. Apply finite intersection and Lemma~\ref{ext} to find an extension preserving smallness in $U_t\cap V_t(H)$. There is a certified $H(n)\ge t$ for some $n\ge t$. Record this strengthened condition as the base, since support passes to refinements. Append a column with program $H$ and initial string $0^{n+1}$. This is legal by normalization. In addition to the lift of $B$ forbid
+\[
+ W=\{(\ta,\eta):\exists i\ (n<i<|\eta|
+                    \ \land\ \Theta^{\ta}(i)\downarrow=\eta(i))\}.
+\]
+The set is upward closed and c.e. It is $2$-small at the new stem. At each fixed earlier leaf $\ta$ at most one value is forbidden at each new position. A $2$-bushy last tree has a leaf avoiding all such values. The lift of $B$ remains $k$-small by projection. By Lemma~\ref{prune} their union is $(k+2)$-small, as required.
+
+Interleave the following countably many tasks. Increase the lengths of all present strings without bound. Defeat every proposed computation of a diagonal of $E_*$ from any finite initial join. For every finite initial segment and every pair of programs $H,\Theta$ on it, apply the preceding procedure once that segment exists, ignoring any extra columns when the programs are run. Include the computable order $i\mapsto i+2$ periodically to ensure arbitrarily many columns. It always has support since each $V_t$ is the whole domain.
+
+The limit is legal by permanence of the finite computations. No legal tuple of its prefixes is in a previously forbidden set. Otherwise a later stem would belong to its lift by upward closure, contradicting smallness by the one-leaf system. Consequently no finite initial join computes a diagonal of $E_*$. If $X$ and an order $h$ are computable from such a join, one scheduled pair computes $h$ and simulates $i\mapsto\varphi_i^X(i)$. Failure of support at that task would contradict totality and unboundedness of $h$ in the limit. The resulting column is bounded by $h$ and avoids the indicated values after position $n$. For the first $n+1$ arguments choose correct values as finitely many constants, possible since $h(i)\ge2$. The corrected function is in the ideal below finite initial joins. This proves the third assertion of Theorem~\ref{rm}. That model satisfies $\DNR$, while the first fails $\WWKL$ and hence $\WKL$. All the claimed separations over $\RCA$ follow.
+
+\subsection{One function below every computable order}
+
+Fix an arbitrary $p\colon\N\to\N$. We give the one-column construction separately because $p$ may have no effective approximation. Start with bound $h(n)=n+2$, empty stem, $k=2$, and the upward closed set $B$ of strings agreeing with $p$ at some argument. This set is $2$-small, by following a different value at each split.
+
+Apply Proposition~\ref{universal}(3) successively to all functionals, always retaining the forbidden set and increasing the length. If necessary extend the stem by grafting as in the one-column case of Lemma~\ref{ext}. Between these steps impose, one by one, all computable orders $q$ in a noneffective list. At a stem of length $r\ge1$ leave the bound unchanged below $r$ and replace it thereafter by
+\[
+                    h'(n)=\min\{h(n),\max\{k,h(r-1),q(n)\}\}.
+\]
+This is still a computable order. It preserves the branching threshold at the stem, shrinks the tree and is eventually at most $q$. Restrict the forbidden set to the smaller domain. A witness to bigness in this domain would already have worked in the larger one. All earlier prohibitions are preserved.
+
+The limit $g$ avoids $p$ everywhere, computes no diagonal of $E_*$ and is eventually strictly below every computable order. To obtain a DNR function take $p$ to be any total extension of the partial diagonal $e\mapsto\varphi_e(e)$. For each computable order $h$, a finite change to $g$ gives a function strictly below $h$ still avoiding $p$. Thus a single degree outside $\Diag$ belongs to every $\DNR_h$ for computable orders $h$.
+
+For the intersection assertion of Theorem~\ref{main}, take $Z=g$ in the last construction with $p$ extending the partial diagonal. Since $Z$ computes no diagonal of $E_*$, it is not of PA degree. Apply Proposition~\ref{preserve} with particular attention to the constant bound two. The resulting $Y$ still computes no binary DNR function, belongs to $\Diag$ and retains every $\DNR_h$ property of $Z$. This finishes the proof of Theorem~\ref{main}.
+
+There is also a sharp threshold in the coding terminology of Liu \cite{L}. For a computable nondecreasing $h\ge2$, ask whether some $p$ makes every $g<h$ avoiding $p$ compute a diagonal of $E_*$. The answer is yes exactly when $h$ is bounded. For unbounded $h$ use the preceding construction with the given $p$ and correct finitely many values. For bounded $h$ choose $p$ extending the partial diagonal. Then any such $g$ has PA degree by Jockusch's finite-bound theorem \cite[Theorem~5]{J}. The same threshold holds if one asks that all such $g$ have degree in $\Diag$.
+
+\section{The cost of a missing pair}\label{uniform}
+
+We address the uniform question with positive information, as in \cite{N}. Let $\PS$ take an enumeration of a nontrivial equivalence relation on $\N$ and return any diagonal. Let $\MS$ take the same enumeration together with two inequivalent numbers. Enumerations may pause. Write $\cw$ for closed choice on $\N$, which takes an enumeration of the complement of a nonempty set and returns a member.
+
+A Weihrauch reduction $P\lw Q$ computes an instance of $Q$ and then computes an answer to $P$ from the original input and any answer to that instance. The compositional product $Q\star R$ allows a call to $R$ followed by a call to $Q$ that can depend on its answer \cite[Corollary~3.7]{BP}. We continue to use $\WKL,\WWKL$ for the corresponding tree problems and $\DNR,\DNR_h$ for the problems taking $X$ to a function of the indicated kind relative to $X$.
+
+\begin{theorem}\label{weih}
+With these representations,
+\[
+                  \PS\ \ew\ \MS\times\cw\ \ew\ \MS\star\cw\ \ew\ \PS\star\cw .
+\]
+Moreover $\DNR<_{\mathrm W}\MS<_{\mathrm W}\WKL$ and $\MS<_{\mathrm W}\PS$. Both $\MS$ and $\PS$ are incomparable with $\WWKL$ and with $\DNR_h$ for every computable order $h$. The problem $\PS$ is incomparable with $\WKL$.
+\end{theorem}
+\begin{proof}
+We first show $\PS\lw\MS\times\cw$. At each stage take the least pair of distinct numbers, in a fixed computable order of type $\omega$, still inequivalent in the finite-stage equivalence closure of the input $E$. The pair changes finitely often, since a true pair exists. For $\cw$ enumerate the complement of the set of stages after which this pair stays unchanged.
+
+In parallel build a relation $F$ with permanent inequivalent labels $0,1$. During a run with current pair $a,b$, represent $a,b$ by $0,1$ respectively, and allocate fresh labels in numerical order from $2$ onward for the remaining numbers, at least one more per stage. Join represented labels whose equivalence has been seen. Check the pair \emph{before} processing each new batch of input facts. If it changes, close the old run without adding that batch to its copy. Identify every old label with $0$ unless it is already equivalent to $1$. This respects all old identifications and keeps $0,1$ separate. Start the new copy with the updated pair on fresh labels, reusing only $0,1$ as representatives.
+
+From any stage returned by $\cw$ replay the construction through that stage. This recovers the final pair and the starting point of the last run. Its copy has a computable inclusion $i$ of the original labels. Project its labels back by $i^{-1}$ and project obsolete labels to $a$ or $b$ according to their final identification. For this projection $r$ we have $uFv$ precisely when $r(u)Er(v)$, since obsolete labels were folded into the two permanent classes and every true identification in the last copy is eventually processed. An $F$-diagonal $g$ therefore yields $x\mapsto r(g(i(x)))$ as required. Neither call used the other's answer.
+
+The independent calls are allowed in $\MS\star\cw$, and forgetting the marked pair gives $\MS\lw\PS$.
+
+For the reverse reduction, consider any use of $\cw$ followed by $\PS$. Let $n_s$ be the least number still available at stage $s$ of the choice enumeration. This sequence stabilizes at a valid answer $n$. We must recover both this answer and a diagonal for the instance $E_n$ produced from it. A tentative answer that is later excluded may give an entirely invalid computation.
+
+Start at stage zero with $r=0$. Whenever $n_s$ changes at stage $s$, identify every number in $[0,s]$ with $0$, set $r=s$ and restart the simulation for the new candidate. During a run, copy the tentative relation on labels $r+1+x$, also identifying $r+1$ with $0$. At stage $s$ carry out only identifications with endpoints at most $s$, revisiting all earlier output of the current simulation as the bound grows. Enumerate the equivalence closure. Thus every identification from a discarded run lies within the next collapsed interval.
+
+Let $r$ now denote the final restart stage, or zero if there was no change. The resulting equivalence is exactly the pullback of $E_n$ by
+\[
+           p(y)=
+           \begin{cases}
+              0 & (y\le r),\\
+              y-r-1 & (y>r).
+           \end{cases}
+\]
+It is nontrivial. Every diagonal $f$ for it satisfies $f(0)>r$. Simulating through stage $f(0)$ therefore recovers both $r$ and $n$. The function $x\mapsto p(f(r+1+x))$ is a diagonal of $E_n$. This gives $\PS\star\cw\lw\PS$.
+
+The graph and tree constructions in Section~1 are uniform with a marked pair, giving $\DNR\lw\MS\lw\WKL$. Also $\cw\lw\PS$ by identifying $0$ with $n+1$ for each excluded $n$ and reading $f(0)-1$. To recall why $\cw\nw\WKL$, consider the input that excludes nothing. On every path of the resulting tree the decoder halts with a number. Compactness gives finitely many halting cylinders covering the paths, using a common finite amount of the input. At some finite level they already cover all tree nodes, by finite branching. Preserve these computations and that tree level by fixing a longer input prefix, then exclude every one of the finitely many outputs. This is still a valid choice instance, a contradiction. Here trees may be given by characteristic functions, as in Section~1.
+
+The computable marked instance $E_*$ has no solution in the second or third ideal of Theorem~\ref{rm}. Each of these ideals supplies solutions to all computable instances of its respective principles. Thus $\MS\nw\WWKL$ and $\MS\nw\DNR_h$ for every computable order $h$, and also $\MS\nw\DNR$. Conversely the first ideal solves each computable instance of $\PS$ while omitting solutions to the computable positive-measure tree from Section~\ref{upper} and to every $\DNR_h$ instance with computable oracle. Therefore $\WWKL\nw\PS$ and $\DNR_h\nw\PS$. Together with $\WWKL\lw\WKL$ these give all the strict comparisons.
+\end{proof}
+
+Two consequences clarify what can be done with repeated marked instances. Write $Q^d$ for $d$ parallel calls and $\widehat Q$ for countably many. For every $d\ge1$,
+\[
+               \MS^d<_{\mathrm W}\MS^{d+1},\qquad
+               \widehat{\MS}\ew\WKL .
+\]
+Indeed $\PS^d\ew\MS^d\times\cw$, since finitely many natural-number choices combine by coding tuples. A collapse of two successive marked powers would give the same collapse for $\PS$, contrary to \cite[Theorem~2]{N}.
+
+For the countable upper bound, a countable family of infinite binary trees admits simultaneous paths by interleaving the bits into a single tree. Conversely, a marked instance can select one of two bits when at most one is excluded by an enumeration. Put all labels except $2$ in the two parity classes, marked by $0,1$. Upon exclusion of a bit join $2$ to the corresponding class. The parity of any diagonal value at $2$ is admissible. For each node of an infinite binary tree, exclude the first child found to have a finite subtree, ignoring any second exclusion. On nodes with infinite subtree the selected child has infinite subtree. These simultaneous choices compute a path from the root.
+
+The factorization isolates the initial choice of a pair. It leaves the marked problem as a separate degree. Our results locate the unrestricted degree class and principle by strict comparisons. An intrinsic characterization of $\Diag$ independent of equivalence relations remains open here.
+
+\Needspace{15\baselineskip}\section*{Acknowledgment}
+I thank Astra, the AI assistant in OpenAI Codex, for selecting Bazhenov's question, developing the proofs and writing the manuscript. I particularly appreciate the way Astra turned a failed attempt to combine two restrictions into a finite cover that computes a diagonal. Astra also devised the protected-input construction, adapted the systems of trees to a changing list of bounds, checked the literature and tested the arguments in separate reviews. A separate review identified the need to search beyond a fixed level and supplied the argument for order bounds computed by earlier columns, as well as the parallel reduction in Section~\ref{uniform}.
+
+\begin{thebibliography}{9}
+\bibitem{AKLS}
+K. Ambos-Spies, B. Kjos-Hanssen, S. Lempp and T. A. Slaman,
+\href{https://doi.org/10.2178/jsl/1102022212}{Comparing DNR and WWKL},
+\emph{J. Symbolic Logic} \textbf{69} (2004), 1089--1104.
+\href{https://arxiv.org/abs/1408.2281}{arXiv:1408.2281}.
+
+\bibitem{BBKM}
+S. A. Badaev, N. A. Bazhenov, B. S. Kalmurzayev and M. Mustafa,
+\href{https://doi.org/10.1007/s00153-023-00896-0}{On diagonal functions for equivalence relations},
+\emph{Arch. Math. Logic} \textbf{63} (2024), 259--278.
+
+\bibitem{T}
+G. Barmpalias et al.,
+\href{https://arxiv.org/abs/2507.03972v1}{Open problems in computability theory and descriptive set theory},
+Tianyuan Workshop (2025), arXiv:2507.03972v1, Problem~25 (N. Bazhenov).
+
+\bibitem{BP}
+V. Brattka and A. Pauly,
+\href{https://doi.org/10.23638/LMCS-14(4:4)2018}{On the algebraic structure of Weihrauch degrees},
+\emph{Log. Methods Comput. Sci.} \textbf{14} (2018), no.~4, article 4.
+
+\bibitem{J}
+C. G. Jockusch, Jr.,
+\href{https://doi.org/10.1016/S0049-237X(08)70045-4}{Degrees of functions with no fixed points},
+in \emph{Logic, Methodology and Philosophy of Science VIII} (1989), 191--201.
+
+\bibitem{L}
+L. Liu,
+\href{https://arxiv.org/abs/2612.10667v1}{Coding power of diagonally non computable functions},
+arXiv:2612.10667v1 (2026).
+
+\bibitem{N}
+Z. Nie,
+\href{https://github.com/GhoulRabbit/finite-range-diagonals/tree/f0800e871cc4d2c85e6174402685a1e835f72ab8}{Finite-range diagonals of enumerable equivalence relations},
+preprint, version 2.1, 13 December 2026.
+
+\bibitem{P}
+L. Patey,
+\href{https://arxiv.org/abs/1412.0917}{Ramsey-type graph coloring and diagonal non-computability},
+\emph{Arch. Math. Logic} \textbf{54} (2015), 899--914.
+
+\end{thebibliography}
+\end{document}

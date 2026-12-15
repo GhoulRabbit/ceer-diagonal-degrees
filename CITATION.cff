@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the version of the paper you used."
+type: generic
+title: "Degrees of diagonal functions for computably enumerable equivalence relations"
+authors:
+  - family-names: "Nie"
+    given-names: "Zirun"
+    affiliation: "Qiuzhen College, Tsinghua University"
+version: "1.0"
+date-released: "2026-12-16"
+url: "https://ghoulrabbit.github.io/ceer-diagonal-degrees/"
+repository-code: "https://github.com/GhoulRabbit/ceer-diagonal-degrees"
+preferred-citation:
+  type: unpublished
+  title: "Degrees of diagonal functions for computably enumerable equivalence relations"
+  authors:
+    - family-names: "Nie"
+      given-names: "Zirun"
+  year: 2026
+  version: "1.0"
+  url: "https://github.com/GhoulRabbit/ceer-diagonal-degrees/tree/v1.0"
+  notes: "Preprint dated 16 December 2026."
