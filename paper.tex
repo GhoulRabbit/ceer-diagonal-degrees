@@ -1,17 +1,11 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
 \usepackage{microtype,needspace}
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\widowpenalty=10000
-\clubpenalty=10000
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -39,14 +33,19 @@
 \newcommand{\F}{\symbfit F}
 \newcommand{\J}{\mathcal I}
 \hypersetup{pdftitle={Degrees of diagonal functions for computably enumerable equivalence relations},pdfauthor={Zirun Nie}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
-{\fontsize{18bp}{22bp}\selectfont\bfseries Degrees of diagonal functions for\\computably enumerable equivalence relations\par}
-\vspace{5pt}{\large Zirun Nie\par}
-Qiuzhen College, Tsinghua University\par
-16 December 2026 \quad Version 2.0
+{\fontsize{19bp}{23bp}\selectfont\bfseries Degrees of diagonal functions\\ for computably enumerable equivalence relations\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 2.0, 16 December 2026
 \end{center}
-
 \noindent\textbf{Abstract.}
 A diagonal function for an equivalence relation sends every number outside its own class. We construct a single Turing degree that computes a diagonal for every nontrivial computably enumerable equivalence relation yet computes no computably bounded diagonally nonrecursive function. We also construct a single equivalence relation for which almost no oracle computes a diagonal. A second obstruction for that same relation gives an $\omega$-model satisfying relative diagonal nonrecursiveness for every order bound in the model yet containing no diagonal of the relation. Thus the diagonal principle lies strictly between diagonal nonrecursiveness and weak König's lemma and is incomparable with weak weak König's lemma. The first construction combines finite lists of coarser equivalence relations by a Baire category argument. The second uses a single protected input to turn finite sets of convergent computations into permanent fixed points.
 

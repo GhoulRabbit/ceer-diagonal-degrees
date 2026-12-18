@@ -8,7 +8,11 @@ See the [scope and instructions](lean/README.md) and the [record](lean/checked.t
 
 ## Build and page checks
 
-Run XeLaTeX twice on `paper.tex` with Times New Roman and TeX Gyre Termes Math available. The release PDF was built with TeX Live 2024. The final log had no missing characters, overfull boxes, unresolved references or font substitutions. The PDF has 18 A4 pages. Its embedded fonts include the regular, bold and italic faces of Times New Roman and TeX Gyre Termes Math. The main text measures 12 points with a 19-point baseline and an extra 6 points between ordinary paragraphs.
+Run XeLaTeX twice on `paper.tex` with Times New Roman and TeX Gyre Termes Math available. The current PDF has 19 A4 pages.
+
+### [Original build](https://github.com/GhoulRabbit/ceer-diagonal-degrees/tree/1f78010da57855952b8bf5ed1dfeaef4982103a9)
+
+The release PDF was built with TeX Live 2024. The final log had no missing characters, overfull boxes, unresolved references or font substitutions. The PDF has 18 A4 pages. Its embedded fonts include the regular, bold and italic faces of Times New Roman and TeX Gyre Termes Math. The main text measures 12 points with a 19-point baseline and an extra 6 points between ordinary paragraphs.
 
 ## Finite tests
 
@@ -37,8 +41,8 @@ The degree and model separations concern unrestricted diagonals. The distinction
 ## SHA-256 of the distributed files
 
 ```
-067a3a9e14290aa5cc8a05bbf6ef06d9f09b0a0ee6cb049785c2badb927bf012  paper.pdf
-4838964d7a6974951ae9a36268a7d6ba8c883b5cf192d3543bf4441fc128fbcb  paper.tex
+326c61476303f46359a169fe48f54245716f3c69a2553ada3a9c8d7802dcf0f7  paper.pdf
+7798f4bdb705252ced10508874f1754f782a8816d5f87d6faafca4a316de9d12  paper.tex
 afa4a531e67030ac7d351babd3a73c327eba70244d4ce9bc6b3b1dcd14fca0cd  checks.py
 ```
 
